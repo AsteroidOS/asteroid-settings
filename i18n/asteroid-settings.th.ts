@@ -78,7 +78,7 @@
         <translation>บลูทูธ</translation>
     </message>
     <message id="id-display-page">
-        <location filename="../src/qml/DisplayPage.qml" line="216"/>
+        <location filename="../src/qml/DisplayPage.qml" line="207"/>
         <location filename="../src/qml/main.qml" line="86"/>
         <source>Display</source>
         <translation>แสดงผล</translation>
@@ -115,7 +115,7 @@
     </message>
     <message id="id-always-on-display">
         <location filename="../src/qml/DisplayPage.qml" line="120"/>
-        <location filename="../src/qml/NightstandPage.qml" line="151"/>
+        <location filename="../src/qml/NightstandPage.qml" line="157"/>
         <source>Always on Display</source>
         <translation>แสดงบนหน้าจอ</translation>
     </message>
@@ -125,18 +125,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="id-burn-in-protection">
-        <location filename="../src/qml/DisplayPage.qml" line="180"/>
+        <location filename="../src/qml/DisplayPage.qml" line="171"/>
         <source>Burn-in Protection</source>
         <oldsource>Burn in protection</oldsource>
         <translation type="unfinished">ป้องกันการเบิร์น</translation>
     </message>
     <message id="id-tilt-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="194"/>
+        <location filename="../src/qml/DisplayPage.qml" line="185"/>
         <source>Tilt-to-wake</source>
         <translation>เอียงเพื่อปลุก</translation>
     </message>
     <message id="id-tap-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="205"/>
+        <location filename="../src/qml/DisplayPage.qml" line="196"/>
         <source>Tap-to-wake</source>
         <translation>แตะเพื่อปลุก</translation>
     </message>
@@ -153,7 +153,7 @@
     </message>
     <message id="id-nightstand-page">
         <location filename="../src/qml/main.qml" line="92"/>
-        <location filename="../src/qml/NightstandPage.qml" line="196"/>
+        <location filename="../src/qml/NightstandPage.qml" line="211"/>
         <source>Nightstand</source>
         <translation>ข้างเตียง</translation>
     </message>
@@ -228,29 +228,34 @@
         <translation>เกี่ยวกับ</translation>
     </message>
     <message id="id-nightstand-enable">
-        <location filename="../src/qml/NightstandPage.qml" line="88"/>
+        <location filename="../src/qml/NightstandPage.qml" line="94"/>
         <source>Enable</source>
         <translation>ใช้งาน</translation>
     </message>
     <message id="id-nightstand-brightness">
-        <location filename="../src/qml/NightstandPage.qml" line="109"/>
+        <location filename="../src/qml/NightstandPage.qml" line="115"/>
         <source>Brightness</source>
         <oldsource>Nightstand Brightness</oldsource>
         <translation>ความสว่าง</translation>
     </message>
     <message id="id-nightstand-delay">
-        <location filename="../src/qml/NightstandPage.qml" line="128"/>
+        <location filename="../src/qml/NightstandPage.qml" line="134"/>
         <source>Delay</source>
         <oldsource>Nightstand delay</oldsource>
         <translation>เลื่อนเวลา</translation>
     </message>
+    <message id="id-nightstand-rotate">
+        <location filename="../src/qml/NightstandPage.qml" line="175"/>
+        <source>Auto rotate</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="id-nightstand-custom-watchface">
-        <location filename="../src/qml/NightstandPage.qml" line="172"/>
+        <location filename="../src/qml/NightstandPage.qml" line="187"/>
         <source>Custom watchface</source>
         <translation>ปรับแต่งหน้าปัด</translation>
     </message>
     <message id="id-nightstand-watchface">
-        <location filename="../src/qml/NightstandPage.qml" line="183"/>
+        <location filename="../src/qml/NightstandPage.qml" line="198"/>
         <source>Select watchface</source>
         <oldsource>select nightstand watchface</oldsource>
         <translation>เลือกหน้าปัดนาฬิกา</translation>

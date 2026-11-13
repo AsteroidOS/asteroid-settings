@@ -82,13 +82,13 @@
         <translation>ບລູທູດ</translation>
     </message>
     <message id="id-display-page">
-        <location filename="../src/qml/DisplayPage.qml" line="207"/>
+        <location filename="../src/qml/DisplayPage.qml" line="228"/>
         <location filename="../src/qml/main.qml" line="86"/>
         <source>Display</source>
         <translation>ຈໍສະແດງຜົນ</translation>
     </message>
     <message id="id-brightness">
-        <location filename="../src/qml/DisplayPage.qml" line="87"/>
+        <location filename="../src/qml/DisplayPage.qml" line="93"/>
         <source>Brightness</source>
         <translation>ຄວາມສະຫວ່າງ</translation>
     </message>
@@ -113,34 +113,39 @@
         <translation>ຕ່ຳ</translation>
     </message>
     <message id="id-automatic-brightness">
-        <location filename="../src/qml/DisplayPage.qml" line="109"/>
+        <location filename="../src/qml/DisplayPage.qml" line="115"/>
         <source>Automatic brightness</source>
         <translation>ປັບຄວາມສະຫວ່າງອັດຕະໂນມັດ</translation>
     </message>
     <message id="id-always-on-display">
-        <location filename="../src/qml/DisplayPage.qml" line="120"/>
+        <location filename="../src/qml/DisplayPage.qml" line="126"/>
         <location filename="../src/qml/NightstandPage.qml" line="157"/>
         <source>Always on Display</source>
         <translation>ເປີດຈໍຕະຫຼອດເວລາ</translation>
     </message>
     <message id="id-always-on-brightness">
-        <location filename="../src/qml/DisplayPage.qml" line="141"/>
+        <location filename="../src/qml/DisplayPage.qml" line="147"/>
         <source>Always on brightness</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="id-burn-in-protection">
-        <location filename="../src/qml/DisplayPage.qml" line="171"/>
+        <location filename="../src/qml/DisplayPage.qml" line="177"/>
         <source>Burn-in Protection</source>
         <oldsource>Burn in protection</oldsource>
         <translation>ການປ້ອງກັນຈໍໄໝ້</translation>
     </message>
+    <message id="id-rotate-by-180">
+        <location filename="../src/qml/DisplayPage.qml" line="189"/>
+        <source>Rotate by 180°</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="id-tilt-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="185"/>
+        <location filename="../src/qml/DisplayPage.qml" line="206"/>
         <source>Tilt-to-wake</source>
         <translation>ອຽງເພື່ອປຸກຈໍ</translation>
     </message>
     <message id="id-tap-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="196"/>
+        <location filename="../src/qml/DisplayPage.qml" line="217"/>
         <source>Tap-to-wake</source>
         <translation>ແຕະເພື່ອປຸກຈໍ</translation>
     </message>

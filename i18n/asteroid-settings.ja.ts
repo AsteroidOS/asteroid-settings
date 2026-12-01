@@ -166,7 +166,7 @@
     <message id="id-watchface-page">
         <location filename="../src/qml/main.qml" line="117"/>
         <source>Watchface</source>
-        <translation>文字盤</translation>
+        <translation>ウォッチフェイス</translation>
     </message>
     <message id="id-launcher-page">
         <location filename="../src/qml/main.qml" line="123"/>
@@ -242,13 +242,13 @@
     <message id="id-nightstand-custom-watchface">
         <location filename="../src/qml/NightstandPage.qml" line="172"/>
         <source>Custom watchface</source>
-        <translation>カスタム文字盤</translation>
+        <translation>カスタムウォッチフェイス</translation>
     </message>
     <message id="id-nightstand-watchface">
         <location filename="../src/qml/NightstandPage.qml" line="183"/>
         <source>Select watchface</source>
         <oldsource>select nightstand watchface</oldsource>
-        <translation>文字盤を選択</translation>
+        <translation>ウォッチフェイスを選択</translation>
     </message>
     <message id="id-toggle-lock">
         <location filename="../src/qml/QuickPanelPage.qml" line="109"/>

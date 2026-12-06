@@ -67,7 +67,7 @@
         <translation>Date</translation>
     </message>
     <message id="id-language-page">
-        <location filename="../src/qml/LanguagePage.qml" line="71"/>
+        <location filename="../src/qml/LanguagePage.qml" line="61"/>
         <location filename="../src/qml/main.qml" line="147"/>
         <source>Language</source>
         <translation>Language</translation>
@@ -78,7 +78,7 @@
         <translation>Bluetooth</translation>
     </message>
     <message id="id-display-page">
-        <location filename="../src/qml/DisplayPage.qml" line="177"/>
+        <location filename="../src/qml/DisplayPage.qml" line="216"/>
         <location filename="../src/qml/main.qml" line="86"/>
         <source>Display</source>
         <translation>Display</translation>
@@ -119,19 +119,24 @@
         <source>Always on Display</source>
         <translation>Always on Display</translation>
     </message>
-    <message id="id-burn-in-protection">
+    <message id="id-always-on-brightness">
         <location filename="../src/qml/DisplayPage.qml" line="141"/>
+        <source>Always on brightness</source>
+        <translation>Always on brightness</translation>
+    </message>
+    <message id="id-burn-in-protection">
+        <location filename="../src/qml/DisplayPage.qml" line="180"/>
         <source>Burn-in Protection</source>
         <oldsource>Burn in protection</oldsource>
         <translation>Burn in protection</translation>
     </message>
     <message id="id-tilt-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="155"/>
+        <location filename="../src/qml/DisplayPage.qml" line="194"/>
         <source>Tilt-to-wake</source>
         <translation>Tilt-to-wake</translation>
     </message>
     <message id="id-tap-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="166"/>
+        <location filename="../src/qml/DisplayPage.qml" line="205"/>
         <source>Tap-to-wake</source>
         <translation>Tap-to-wake</translation>
     </message>

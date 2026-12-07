@@ -133,6 +133,36 @@ Item {
 
             RowSeparator {}
 
+            Label {
+                width: parent.width
+                height: Dims.l(12)
+                visible: alwaysOnDisplay.value
+                //% "Always on brightness"
+                text: qsTrId("id-always-on-brightness")
+                font.pixelSize: Dims.l(6)
+                verticalAlignment: Text.AlignBottom
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap
+            }
+
+            IntSelector {
+                width: parent.width
+                height: rowHeight
+                visible: alwaysOnDisplay.value
+                stepSize: 1
+                min: 1
+                // A drag lands one value per percent, and mce refilters the
+                // brightness, starts a fade and writes its settings file on
+                // each one, so the row sends the value the finger settles on.
+                debounce: true
+                value: displaySettings.lowPowerModeBrightness
+                onValueChanged: displaySettings.lowPowerModeBrightness = value
+            }
+
+            RowSeparator {
+                visible: alwaysOnDisplay.value
+            }
+
             OptionCycler {
                 height: rowHeight
                 width: parent.width

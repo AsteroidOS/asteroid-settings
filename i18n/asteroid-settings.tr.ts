@@ -48,7 +48,7 @@
         <location filename="../src/qml/main.qml" line="129"/>
         <location filename="../src/qml/TimePage.qml" line="109"/>
         <source>Time</source>
-        <translation>Zaman</translation>
+        <translation>Saat</translation>
     </message>
     <message id="id-date-page">
         <location filename="../src/qml/DatePage.qml" line="98"/>
@@ -139,7 +139,7 @@
     <message id="id-always-on-brightness">
         <location filename="../src/qml/DisplayPage.qml" line="141"/>
         <source>Always on brightness</source>
-        <translation type="unfinished"></translation>
+        <translation>Sürekli açık parlaklığı</translation>
     </message>
     <message id="id-tilt-to-wake">
         <location filename="../src/qml/DisplayPage.qml" line="194"/>
@@ -210,7 +210,7 @@
         <location filename="../src/qml/main.qml" line="153"/>
         <location filename="../src/qml/TimezonePage.qml" line="154"/>
         <source>Time zone</source>
-        <translation>Zaman Dilimi</translation>
+        <translation>Saat dilimi</translation>
     </message>
     <message id="id-power-page">
         <location filename="../src/qml/main.qml" line="178"/>

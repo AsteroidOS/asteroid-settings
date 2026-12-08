@@ -122,7 +122,7 @@
     <message id="id-always-on-brightness">
         <location filename="../src/qml/DisplayPage.qml" line="141"/>
         <source>Always on brightness</source>
-        <translation type="unfinished"></translation>
+        <translation>روشنایی همواره روشن</translation>
     </message>
     <message id="id-burn-in-protection">
         <location filename="../src/qml/DisplayPage.qml" line="180"/>

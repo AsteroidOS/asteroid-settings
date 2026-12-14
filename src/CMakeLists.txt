@@ -48,6 +48,7 @@ asteroid_app_qml_module(asteroid-settings
 	qml/DatePage.qml
 	qml/TimezonePage.qml
 	qml/BluetoothPage.qml
+	qml/BluetoothDevicePage.qml
 	qml/DisplayPage.qml
 	qml/SoundPage.qml
 	qml/NightstandPage.qml

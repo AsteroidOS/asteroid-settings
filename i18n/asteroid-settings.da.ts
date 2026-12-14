@@ -4,24 +4,106 @@
 <context>
     <name></name>
     <message id="id-bluetooth-on">
-        <location filename="../src/qml/BluetoothPage.qml" line="30"/>
+        <location filename="../src/qml/BluetoothPage.qml" line="140"/>
         <source>Bluetooth on</source>
         <translation>Bluetooth til</translation>
     </message>
     <message id="id-bluetooth-off">
-        <location filename="../src/qml/BluetoothPage.qml" line="32"/>
+        <location filename="../src/qml/BluetoothPage.qml" line="142"/>
         <source>Bluetooth off</source>
         <translation>Bluetooth fra</translation>
     </message>
     <message id="id-connected">
-        <location filename="../src/qml/BluetoothPage.qml" line="34"/>
+        <location filename="../src/qml/BluetoothPage.qml" line="66"/>
+        <location filename="../src/qml/BluetoothPage.qml" line="146"/>
         <source>Connected</source>
         <translation>Forbundet</translation>
     </message>
+    <message id="id-bt-pair-failed">
+        <location filename="../src/qml/BluetoothPage.qml" line="46"/>
+        <source>Couldn&apos;t pair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-connect-failed">
+        <location filename="../src/qml/BluetoothPage.qml" line="48"/>
+        <source>Couldn&apos;t connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-disconnect-failed">
+        <location filename="../src/qml/BluetoothPage.qml" line="50"/>
+        <source>Couldn&apos;t disconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-forget-failed">
+        <location filename="../src/qml/BluetoothPage.qml" line="52"/>
+        <source>Couldn&apos;t forget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-pairing">
+        <location filename="../src/qml/BluetoothPage.qml" line="56"/>
+        <source>Pairing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-connecting">
+        <location filename="../src/qml/BluetoothPage.qml" line="58"/>
+        <source>Connecting…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-disconnecting">
+        <location filename="../src/qml/BluetoothPage.qml" line="60"/>
+        <source>Disconnecting…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-audio-connected">
+        <location filename="../src/qml/BluetoothPage.qml" line="64"/>
+        <source>Audio connected</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="id-disconnected">
-        <location filename="../src/qml/BluetoothPage.qml" line="36"/>
+        <location filename="../src/qml/BluetoothPage.qml" line="70"/>
+        <location filename="../src/qml/BluetoothPage.qml" line="148"/>
         <source>Not connected</source>
         <translation>Ikke forbundet</translation>
+    </message>
+    <message id="id-bt-tap-to-pair">
+        <location filename="../src/qml/BluetoothPage.qml" line="72"/>
+        <source>Tap to pair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-audio-device">
+        <location filename="../src/qml/BluetoothPage.qml" line="144"/>
+        <source>Audio: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-searching">
+        <location filename="../src/qml/BluetoothPage.qml" line="191"/>
+        <source>Searching…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-search-failed">
+        <location filename="../src/qml/BluetoothPage.qml" line="193"/>
+        <source>Couldn&apos;t search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-search">
+        <location filename="../src/qml/BluetoothPage.qml" line="195"/>
+        <source>Search for devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-paired-devices">
+        <location filename="../src/qml/BluetoothPage.qml" line="211"/>
+        <source>Paired devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-nearby-devices">
+        <location filename="../src/qml/BluetoothPage.qml" line="213"/>
+        <source>Nearby devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-no-devices">
+        <location filename="../src/qml/BluetoothPage.qml" line="277"/>
+        <source>No devices found</source>
+        <translation type="unfinished"></translation>
     </message>
     <message id="id-sound-percentage">
         <location filename="../src/qml/SoundPage.qml" line="73"/>
@@ -78,7 +160,7 @@
         <translation>Bluetooth</translation>
     </message>
     <message id="id-display-page">
-        <location filename="../src/qml/DisplayPage.qml" line="216"/>
+        <location filename="../src/qml/DisplayPage.qml" line="207"/>
         <location filename="../src/qml/main.qml" line="86"/>
         <source>Display</source>
         <translation>Skærm</translation>
@@ -125,18 +207,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="id-burn-in-protection">
-        <location filename="../src/qml/DisplayPage.qml" line="180"/>
+        <location filename="../src/qml/DisplayPage.qml" line="171"/>
         <source>Burn-in Protection</source>
         <oldsource>Burn in protection</oldsource>
         <translation type="unfinished">Beskyttelse mod fastbrænding</translation>
     </message>
     <message id="id-tilt-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="194"/>
+        <location filename="../src/qml/DisplayPage.qml" line="185"/>
         <source>Tilt-to-wake</source>
         <translation>Tilt-for-at-vågne</translation>
     </message>
     <message id="id-tap-to-wake">
-        <location filename="../src/qml/DisplayPage.qml" line="205"/>
+        <location filename="../src/qml/DisplayPage.qml" line="196"/>
         <source>Tap-to-wake</source>
         <translation>Tryk-for-at-vække</translation>
     </message>
@@ -490,6 +572,32 @@
         <location filename="../src/qml/WatchfaceSettingsContainer.qml" line="136"/>
         <location filename="../src/qml/WatchfaceSettingsContainer.qml" line="152"/>
         <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-connect-audio">
+        <location filename="../src/qml/BluetoothDevicePage.qml" line="81"/>
+        <source>Connect audio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-connect">
+        <location filename="../src/qml/BluetoothDevicePage.qml" line="83"/>
+        <source>Connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-disconnect">
+        <location filename="../src/qml/BluetoothDevicePage.qml" line="96"/>
+        <source>Disconnect</source>
+        <translation type="unfinished">Afbryd forbindelse</translation>
+    </message>
+    <message id="id-bt-forget">
+        <location filename="../src/qml/BluetoothDevicePage.qml" line="107"/>
+        <location filename="../src/qml/BluetoothDevicePage.qml" line="131"/>
+        <source>Forget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="id-bt-forget-confirm">
+        <location filename="../src/qml/BluetoothDevicePage.qml" line="150"/>
+        <source>Forget %1? It has to be paired again before it can connect.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -51,6 +51,7 @@ Item {
             "aodToggle",
             "powerOffToggle",
             "rebootToggle",
+            "findPhoneButton",
             "musicButton",
             "flashlightButton"
         ]
@@ -71,6 +72,7 @@ Item {
             "aodToggle": true,
             "powerOffToggle": true,
             "rebootToggle": true,
+            "findPhoneButton": true,
             "musicButton": false,
             "flashlightButton": false
         }
@@ -131,6 +133,8 @@ Item {
         toggleOptions["powerOffToggle"] = ({ name: qsTrId("id-toggle-power-off"), icon: "ios-power-outline"});
         //% "Reboot"
         toggleOptions["rebootToggle"] = ({ name: qsTrId("id-toggle-reboot"), icon: "ios-sync"});
+        //% "Find Phone"
+        toggleOptions["findPhoneButton"] = ({ name: qsTrId("id-toggle-find-phone"), icon: "ios-phone-portrait"});
         //% "Music"
         toggleOptions["musicButton"] = ({ name: qsTrId("id-toggle-music"), icon: "ios-musical-notes-outline"});
         //% "Flashlight"

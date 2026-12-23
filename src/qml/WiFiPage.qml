@@ -26,7 +26,6 @@ import QtQuick
 import org.asteroid.controls
 import org.asteroid.utils
 import Connman
-import QtQuick.VirtualKeyboard
 
 Item {
     id: root
@@ -34,9 +33,33 @@ Item {
     NetworkTechnology {
         id: wifiStatus
         path: "/net/connman/technology/wifi"
-        onPoweredChanged: {
-            if (wifiStatus.powered)
-                wifiModel.requestScan()
+    }
+
+    // Networks come and go, a phone's hotspot may be switched on while this
+    // page is open. Search again now and then, but not forever.
+    property int scansLeft: 0
+    readonly property bool shown: Qt.application.state === Qt.ApplicationActive
+                                  && (layerStack.currentLayer === root || !layerStack.currentLayer)
+
+    function search() {
+        scansLeft = 12
+        scan()
+    }
+
+    function scan() {
+        if (wifiModel.available && wifiModel.powered && !wifiModel.scanning)
+            wifiModel.requestScan()
+    }
+
+    onShownChanged: if (shown) search()
+
+    Timer {
+        interval: 10000
+        repeat: true
+        running: root.shown && wifiStatus.powered && root.scansLeft > 0
+        onTriggered: {
+            root.scansLeft--
+            root.scan()
         }
     }
 
@@ -45,6 +68,10 @@ Item {
         model: TechnologyModel {
             id: wifiModel
             name: "wifi"
+            // The model only scans once it knows the Wi-Fi device
+            Component.onCompleted: root.search()
+            onAvailabilityChanged: root.search()
+            onPoweredChanged: root.search()
         }
         width: parent.width
         anchors.horizontalCenter: parent.horizontalCenter
@@ -98,6 +125,27 @@ Item {
                     //% "Not connected"
                     qsTrId("id-wifi-disconnected")) : "")
             }
+
+            Label {
+                anchors.top: statusLabel.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: parent.width*0.8
+                horizontalAlignment: Text.AlignHCenter
+                visible: wifiStatus.powered
+                opacity: 0.8
+                font.pixelSize: parent.width*0.05
+                text: wifiModel.scanning ?
+                    //% "Searching…"
+                    qsTrId("id-wifi-searching") :
+                    //% "Search again"
+                    qsTrId("id-wifi-search-again")
+
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -Dims.h(2)
+                    onClicked: root.search()
+                }
+            }
         }
 
         footer: Item {height: wifiStatus.powered ? root.height*0.15 : 0; width: parent.width}
@@ -107,17 +155,20 @@ Item {
             visible: wifiStatus.powered
             height: wifiStatus.powered ? Dims.h(21) : 0
             width: parent.width
+
+            // By path: the entry of the list goes away when a scan misses the network
+            function open(connectNow) {
+                layerStack.push(connectionDialog, {
+                    servicePath: modelData.path,
+                    networkName: modelData.name,
+                    connectNow: connectNow
+                })
+            }
+
             HighlightBar {
                 id: highlight
-                onClicked: {
-                    if (!modelData.connected) {
-                        layerStack.push(connectionDialog, {modelData: modelData})
-                        modelData.requestConnect()
-                    } else {
-                        layerStack.push(connectionDialog, {modelData: modelData})
-                    }
-                }
-                onPressAndHold: layerStack.push(connectionDialog, {modelData: modelData})
+                onClicked: networkListItem.open(!modelData.connected)
+                onPressAndHold: networkListItem.open(false)
             }
             Marquee {
                 id: wifiNameLabel

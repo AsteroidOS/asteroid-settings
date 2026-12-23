@@ -387,10 +387,30 @@
         <source>Disconnect</source>
         <translation>Disconnect</translation>
     </message>
-    <message id="id-wifi-connectionError">
-        <location filename="../src/qml/WiFiConnectionDialog.qml" line="85"/>
-        <source></source>
-        <translation type="unfinished"></translation>
+    <message id="id-wifi-connecting">
+        <location filename="../src/qml/WiFiConnectionDialog.qml"/>
+        <source>Connecting…</source>
+        <translation>Connecting…</translation>
+    </message>
+    <message id="id-wifi-wrong-key">
+        <location filename="../src/qml/WiFiConnectionDialog.qml"/>
+        <source>Wrong key</source>
+        <translation>Wrong key</translation>
+    </message>
+    <message id="id-wifi-connect-failed">
+        <location filename="../src/qml/WiFiConnectionDialog.qml"/>
+        <source>Could not connect. Is the key correct and the network near?</source>
+        <translation>Could not connect. Is the key correct and the network near?</translation>
+    </message>
+    <message id="id-wifi-searching">
+        <location filename="../src/qml/WiFiPage.qml"/>
+        <source>Searching…</source>
+        <translation>Searching…</translation>
+    </message>
+    <message id="id-wifi-search-again">
+        <location filename="../src/qml/WiFiPage.qml"/>
+        <source>Search again</source>
+        <translation>Search again</translation>
     </message>
     <message id="id-wifi-autoconnect">
         <location filename="../src/qml/WiFiConnectionDialog.qml" line="154"/>

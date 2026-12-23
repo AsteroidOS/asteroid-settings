@@ -57,6 +57,7 @@ asteroid_app_qml_module(asteroid-settings
 	qml/WatchfaceSelector.qml
 	qml/WatchfaceSettingsContainer.qml
 	qml/WiFiConnectionDialog.qml
+	qml/WiFiConnector.qml
 	qml/WiFiPage.qml
 	qml/LauncherPage.qml
 	qml/USBPage.qml

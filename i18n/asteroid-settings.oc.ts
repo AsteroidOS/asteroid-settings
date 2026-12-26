@@ -122,7 +122,7 @@
     <message id="id-always-on-brightness">
         <location filename="../src/qml/DisplayPage.qml" line="147"/>
         <source>Always on brightness</source>
-        <translation type="unfinished"></translation>
+        <translation>Luminositat totjorn activa</translation>
     </message>
     <message id="id-burn-in-protection">
         <location filename="../src/qml/DisplayPage.qml" line="177"/>
@@ -133,7 +133,7 @@
     <message id="id-rotate-by-180">
         <location filename="../src/qml/DisplayPage.qml" line="189"/>
         <source>Rotate by 180°</source>
-        <translation type="unfinished"></translation>
+        <translation>Pivotar a 180°</translation>
     </message>
     <message id="id-tilt-to-wake">
         <location filename="../src/qml/DisplayPage.qml" line="206"/>
@@ -252,7 +252,7 @@
     <message id="id-nightstand-rotate">
         <location filename="../src/qml/NightstandPage.qml" line="175"/>
         <source>Auto rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotacion auto</translation>
     </message>
     <message id="id-nightstand-custom-watchface">
         <location filename="../src/qml/NightstandPage.qml" line="187"/>

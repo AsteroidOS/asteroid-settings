@@ -133,7 +133,7 @@
     <message id="id-rotate-by-180">
         <location filename="../src/qml/DisplayPage.qml" line="189"/>
         <source>Rotate by 180°</source>
-        <translation type="unfinished"></translation>
+        <translation>چرخش ۱۸۰ درجه‌ای</translation>
     </message>
     <message id="id-tilt-to-wake">
         <location filename="../src/qml/DisplayPage.qml" line="206"/>
@@ -252,7 +252,7 @@
     <message id="id-nightstand-rotate">
         <location filename="../src/qml/NightstandPage.qml" line="175"/>
         <source>Auto rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>چرخش خودکار</translation>
     </message>
     <message id="id-nightstand-custom-watchface">
         <location filename="../src/qml/NightstandPage.qml" line="187"/>

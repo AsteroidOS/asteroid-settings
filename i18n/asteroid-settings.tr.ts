@@ -144,7 +144,7 @@
     <message id="id-rotate-by-180">
         <location filename="../src/qml/DisplayPage.qml" line="189"/>
         <source>Rotate by 180°</source>
-        <translation type="unfinished"></translation>
+        <translation>180° döndür</translation>
     </message>
     <message id="id-tilt-to-wake">
         <location filename="../src/qml/DisplayPage.qml" line="206"/>
@@ -170,7 +170,7 @@
     <message id="id-automatic-brightness">
         <location filename="../src/qml/DisplayPage.qml" line="115"/>
         <source>Automatic brightness</source>
-        <translation>Otomatik parlaklık</translation>
+        <translation>Kendiliğinden parlaklık</translation>
     </message>
     <message id="id-nightstand-page">
         <location filename="../src/qml/main.qml" line="92"/>
@@ -198,7 +198,7 @@
     <message id="id-nightstand-rotate">
         <location filename="../src/qml/NightstandPage.qml" line="175"/>
         <source>Auto rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Kendiliğinden döndür</translation>
     </message>
     <message id="id-nightstand-watchface">
         <location filename="../src/qml/NightstandPage.qml" line="198"/>

@@ -452,12 +452,12 @@
         <location filename="../src/qml/WiFiPage.qml" line="97"/>
         <location filename="../src/qml/WiFiPage.qml" line="142"/>
         <source>Connected</source>
-        <translation type="unfinished">Tilkoblet</translation>
+        <translation>Tilkoblet</translation>
     </message>
     <message id="id-wifi-disconnected">
         <location filename="../src/qml/WiFiPage.qml" line="99"/>
         <source>Not connected</source>
-        <translation type="unfinished">Ikke tilkoblet</translation>
+        <translation>Ikke tilkoblet</translation>
     </message>
     <message id="id-wifi-hiddennetwork">
         <location filename="../src/qml/WiFiPage.qml" line="125"/>
@@ -478,7 +478,8 @@
         <location filename="../src/qml/WatchfaceSelector.qml" line="461"/>
         <source>needs
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>krever
+%1</translation>
     </message>
     <message id="id-loading">
         <location filename="../src/qml/WatchfaceSelector.qml" line="740"/>
@@ -493,14 +494,14 @@
     <message id="id-get-more">
         <location filename="../src/qml/WatchfaceSelector.qml" line="744"/>
         <source>Get more</source>
-        <translation type="unfinished"></translation>
+        <translation>Få tak i mer</translation>
     </message>
     <message id="id-remove">
         <location filename="../src/qml/WatchfaceSettingsContainer.qml" line="75"/>
         <location filename="../src/qml/WatchfaceSettingsContainer.qml" line="136"/>
         <location filename="../src/qml/WatchfaceSettingsContainer.qml" line="152"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjern</translation>
     </message>
 </context>
 <context>
@@ -518,7 +519,7 @@
     <message>
         <location filename="../src/qml/AboutPage.qml" line="86"/>
         <source>Host name</source>
-        <translation type="unfinished">Vertsnavn</translation>
+        <translation>Vertsnavn</translation>
     </message>
     <message>
         <location filename="../src/qml/AboutPage.qml" line="87"/>
@@ -563,7 +564,7 @@
     <message>
         <location filename="../src/qml/AboutPage.qml" line="98"/>
         <source>1,5,15 Minute loads</source>
-        <translation type="unfinished">1,5,15 minutters last</translation>
+        <translation>1,5,15 minutters last</translation>
     </message>
     <message>
         <location filename="../src/qml/AboutPage.qml" line="98"/>

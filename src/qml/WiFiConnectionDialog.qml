@@ -26,210 +26,290 @@
 import QtQuick
 import org.asteroid.controls
 import org.asteroid.utils
-import Connman
 import QtQuick.VirtualKeyboard
 
 Item {
     id: dialogItem
+
     property string servicePath
-    property NetworkService modelData: NetworkService {path: dialogItem.servicePath}
-    UserAgent {
-        id: userAgent
-        onUserInputRequested: (requestServicePath, fields) => {
-            dialogItem.servicePath = requestServicePath
-            dialogItem.sourceFields = fields
-        }
-        onErrorReported: {
-            console.log("Got error from model: " + error)
-        }
-    }
-    property var sourceFields: ({})
-    property var loginFields: ({})
+    property string networkName
+    // Whether opening this page also connects
+    property bool connectNow: false
 
-    onSourceFieldsChanged: () => { //keep any fields that already exist, add new ones, discard old ones
-        var fieldsBackup = loginFields
-        loginFields = {}
-        for (const [field, args] of Object.entries(sourceFields)) {
-            if(fieldsBackup[field]) {
-                loginFields[field] = fieldsBackup[field]
-                delete fieldsBackup[field]
-            } else {
-                loginFields[field] = loginField.createObject(loginFieldsColumn,{"fieldName": field, "fieldArgs": args})
-            }
-        }
-        for (const [field, fieldInstance] of Object.entries(fieldsBackup)) {
-            fieldInstance.destroy()
-        }
+    readonly property var service: connector.service
+    readonly property real rowHeight: Dims.h(25)
+    readonly property real rowMargin: Dims.w(15)
+    // The names of the fields to fill in, in the order in which they are shown.
+    // An "alternate" field, such as WPS beside the passphrase, is not needed.
+    readonly property var fieldNames: ["Name", "Identity", "Passphrase", "Username", "Password", "WPS"].filter(
+            (name) => connector.fields[name] !== undefined
+                      && connector.fields[name]["Requirement"] !== "informational"
+                      && (connector.fields[name]["Requirement"] !== "alternate"
+                          || connector.fields["Passphrase"] === undefined))
+
+    function fieldText(name) {
+        var index = fieldNames.indexOf(name)
+        return index < 0 || !loginFields.itemAt(index) ? "" : loginFields.itemAt(index).text
     }
 
-    property real rowHeight: Dims.h(25)
-    property real rowMargin: Dims.w(15)
+    readonly property bool allEmpty: {
+        for (var i = 0; i < loginFields.count; i++) {
+            if (loginFields.itemAt(i) && loginFields.itemAt(i).text.length > 0)
+                return false
+        }
+        return true
+    }
+    // With empty fields a failed connection can be tried again as it was
+    readonly property bool canSubmit: connector.phase === "failed" && allEmpty
+                                      || fieldText("WPS").length > 0
+                                      || fieldNames.indexOf("Passphrase") < 0 && !allEmpty
+                                      || connector.keyComplete(fieldText("Passphrase"))
+
+    function submit() {
+        if (!canSubmit)
+            return
+        Qt.inputMethod.hide()
+        dialogItem.forceActiveFocus()
+        if (allEmpty) {
+            connector.connectService()
+            return
+        }
+        var reply = {}
+        for (const name of fieldNames) {
+            if (fieldText(name).length > 0)
+                reply[name] = fieldText(name)
+        }
+        connector.submit(reply)
+    }
+
+    // The keyboard leaves room for one field with its label: this one
+    property Item editedField: null
+
+    Binding {
+        // Follows the field, which moves when the texts above it change
+        target: flickable
+        property: "contentY"
+        value: dialogItem.editedField ? Math.max(0, dialogItem.editedField.y - Dims.h(5)) : 0
+        when: inputPanel.active
+        restoreMode: Binding.RestoreNone
+    }
+
+    WiFiConnector {
+        id: connector
+        servicePath: dialogItem.servicePath
+
+        onPhaseChanged: {
+            if (phase === "input")
+                Qt.callLater(dialogItem.focusFirstField)
+            else if (phase === "connected")
+                Qt.inputMethod.hide()
+        }
+    }
+
+    function focusFirstField() {
+        if (loginFields.count > 0 && loginFields.itemAt(0))
+            loginFields.itemAt(0).edit()
+    }
+
+    Component.onCompleted: if (connectNow) connector.connectService()
 
     InputPanel {
         id: inputPanel
         z: 99
         visible: active
         anchors.left: parent.left
-        anchors.top: parent.top
-        anchors.topMargin: -Dims.h(25)
-        height: Dims.h(100)
-
-        width: Dims.w(100)
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        // The default keyboard of Qt is low and wide, the bottom of a round screen would cut it off
+        anchors.bottomMargin: height < dialogItem.height / 2 ? Dims.h(25) : 0
         externalLanguageSwitchEnabled: false
-    }
-
-    Connections {
-        target: modelData
-        function onConnectRequestFailed(error) {
-            console.log(error)
-            layerStack.push(errorPopup, {networkService: modelData, text: qsTrId("id-wifi-connectionError")})
-        }
-
-        function onConnectedChanged(connected) {
-            if(connected) {
-                sourceFields = {}
-            }
-        }
+        onActiveChanged: if (!active) flickable.contentY = 0
     }
 
     Flickable {
+        id: flickable
         anchors.fill: parent
-        contentHeight: contentColumn.implicitHeight
+        contentHeight: contentColumn.height + (inputPanel.active ? dialogItem.height : 0)
+        interactive: !inputPanel.active
+
         Column {
             id: contentColumn
             width: parent.width
-            Item {height: Dims.h(15); width: parent.width}
-            Marquee {
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    leftMargin: dialogItem.rowMargin
-                    rightMargin: dialogItem.rowMargin
-                }
-                text: modelData.name
+
+            Item { height: Dims.h(13); width: parent.width }
+            Label {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Dims.w(60)
+                height: Dims.l(10)
+                horizontalAlignment: Text.AlignHCenter
+                opacity: inputPanel.active ? 0 : 1
+                text: dialogItem.service.name || dialogItem.networkName
+            }
+            Label {
+                id: statusLabel
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Dims.w(74)
+                visible: text.length > 0
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap
                 font.pixelSize: Dims.l(6)
-                height: Dims.l(8)
+                color: connector.phase === "failed" ? "#ff8a80" : "white"
+                text: {
+                    switch (connector.phase) {
+                    case "connecting":
+                        //% "Connecting…"
+                        return qsTrId("id-wifi-connecting")
+                    case "failed":
+                        return connector.error === "invalid-key"
+                                //% "Wrong key"
+                                ? qsTrId("id-wifi-wrong-key")
+                                //% "Could not connect. Is the key correct and the network near?"
+                                : qsTrId("id-wifi-connect-failed")
+                    case "input":
+                        return ""
+                    default:
+                        return dialogItem.service.connected ? qsTrId("id-wifi-connected") : ""
+                    }
+                }
+
+                SequentialAnimation on opacity {
+                    running: connector.phase === "connecting"
+                    loops: Animation.Infinite
+                    onRunningChanged: if (!running) statusLabel.opacity = 1
+                    NumberAnimation { to: 0.4; duration: 700 }
+                    NumberAnimation { to: 1; duration: 700 }
+                }
             }
 
-            Column {
-                id: loginFieldsColumn
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    leftMargin: dialogItem.rowMargin
-                    rightMargin: dialogItem.rowMargin
+            Repeater {
+                id: loginFields
+                model: dialogItem.fieldNames
+
+                Column {
+                    id: loginField
+                    required property string modelData
+                    required property int index
+                    readonly property bool last: index === dialogItem.fieldNames.length - 1
+                    property alias text: fieldInput.text
+
+                    function edit() {
+                        fieldInput.editor.forceActiveFocus()
+                        Qt.inputMethod.show()
+                        dialogItem.editedField = loginField
+                    }
+
+                    // Only hidden, so that the text is still there after an error
+                    visible: connector.inputNeeded
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: Dims.w(70)
+                    spacing: Dims.h(1)
+
+                    Label {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        text: {
+                            switch (loginField.modelData) {
+                            //% "Name (SSID):"
+                            case "Name": return qsTrId("id-wifi-ssid")
+                            //% "Name (Identity):"
+                            case "Identity": return qsTrId("id-wifi-identity")
+                            //% "Passphrase:"
+                            case "Passphrase": return qsTrId("id-wifi-passphrase")
+                            //% "WPS:"
+                            case "WPS": return qsTrId("id-wifi-wps")
+                            //% "Username:"
+                            case "Username": return qsTrId("id-wifi-username")
+                            //% "Password:"
+                            case "Password": return qsTrId("id-wifi-password")
+                            }
+                            return loginField.modelData
+                        }
+                        font.pixelSize: Dims.l(6)
+                    }
+                    TextField {
+                        id: fieldInput
+                        width: parent.width
+                        // A key is typed as it is: no capital at the start, no suggestions
+                        inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData
+                        enterKeyAction: loginField.last ? EnterKeyAction.Done : EnterKeyAction.Next
+                        enterKeyEnabled: !loginField.last || dialogItem.canSubmit
+                        onEnterKeyClicked: {
+                            if (loginField.last)
+                                dialogItem.submit()
+                            else
+                                loginFields.itemAt(loginField.index + 1).edit()
+                        }
+
+                        Connections {
+                            target: fieldInput.editor
+                            function onActiveFocusChanged() {
+                                if (fieldInput.editor.activeFocus)
+                                    dialogItem.editedField = loginField
+                            }
+                        }
+
+                        Component.onCompleted: {
+                            var previous = connector.fields["PreviousPassphrase"]
+                            if (loginField.modelData === "Passphrase" && previous && previous["Value"])
+                                text = previous["Value"]
+                        }
+                    }
                 }
             }
-            Column {
-                visible: modelData.connected
+
+            IconButton {
+                visible: connector.inputNeeded
+                enabled: dialogItem.canSubmit
+                opacity: enabled ? 1 : 0.4
+                iconName: "ios-checkmark-circle-outline"
+                width: Dims.w(20)
+                height: width
+                anchors.horizontalCenter: parent.horizontalCenter
+                onClicked: dialogItem.submit()
+            }
+
+            Label {
+                visible: dialogItem.service.connected
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Dims.w(74)
+                text: "IP: " + (dialogItem.service.ipv4["Address"] || "")
+                horizontalAlignment: Text.AlignHCenter
+                font.pixelSize: Dims.l(6)
+            }
+            LabeledActionButton {
+                visible: dialogItem.service.connected
                 width: parent.width
-                Label {
-                    anchors {
-                        left: parent.left
-                        right: parent.right
-                        leftMargin: dialogItem.rowMargin
-                        rightMargin: dialogItem.rowMargin
-                    }
-                    text: "IP: " + modelData.ipv4["Address"]
-                    horizontalAlignment: Text.AlignHCenter
-                    font.pixelSize: Dims.l(6)
-                }
-                LabeledActionButton {
-                    width: parent.width
-                    height: dialogItem.rowHeight
-                    //% "Disconnect"
-                    text: qsTrId("id-wifi-disconnect")
-                    icon: "ios-close-circle-outline"
-                    onClicked: {
-                        modelData.requestDisconnect()
-                        layerStack.pop(layerStack.currentLayer)
-                    }
+                height: dialogItem.rowHeight
+                //% "Disconnect"
+                text: qsTrId("id-wifi-disconnect")
+                icon: "ios-close-circle-outline"
+                onClicked: {
+                    dialogItem.service.requestDisconnect()
+                    layerStack.pop(layerStack.currentLayer)
                 }
             }
             LabeledSwitch {
-                id: autoConnectCheckBox
+                visible: dialogItem.service.connected || dialogItem.service.favorite
                 width: parent.width
                 height: dialogItem.rowHeight
                 //% "Autoconnect"
                 text: qsTrId("id-wifi-autoconnect")
-                checked: modelData.autoConnect
-                onClicked: modelData.autoConnect = checked
+                checked: dialogItem.service.autoConnect
+                onClicked: dialogItem.service.autoConnect = checked
             }
             LabeledActionButton {
-                visible: modelData.connected || modelData.favorite
+                visible: dialogItem.service.connected || dialogItem.service.favorite
                 width: parent.width
                 height: dialogItem.rowHeight
                 //% "Forget network"
                 text: qsTrId("id-wifi-removenetwork")
                 icon: "ios-trash-circle"
                 onClicked: {
-                    modelData.remove()
+                    dialogItem.service.remove()
                     layerStack.pop(layerStack.currentLayer)
                 }
             }
-
-            IconButton {
-                visible: loginFieldsColumn.children.length // easiest way to check if we've got some active agent fields
-                iconName: "ios-checkmark-circle-outline"
-                height: width
-                width: Dims.w(20)
-                anchors.horizontalCenter: parent.horizontalCenter
-                onClicked: () => {
-                    if(!modelData.connected) {
-                        var reply = {}
-                        for (const [field, args] of Object.entries(sourceFields)) {
-                            if(loginFields[field].text != "" && args["Requirement"] != "informational")
-                                reply[field] = loginFields[field].text
-                        }
-                        userAgent.sendUserReply(reply)
-                    }
-                }
-            }
-        }
-    }
-    Component {
-        id: loginField
-
-        Column {
-            width: parent.width
-            property string fieldName
-            property var fieldArgs
-            property alias text: fieldInput.text
-            visible: fieldArgs["Requirement"] != "informational"
-            Component.onCompleted: if(fieldArgs["Requirement"] == "mandatory" && sourceFields["PreviousPassphrase"]) fieldInput.text = sourceFields["PreviousPassphrase"]["Value"]
-            Label {
-                id: fieldLabel
-                text: switch (fieldName) {
-                    //% "Name (SSID):"
-                    case "Name": qsTrId("id-wifi-ssid"); break;
-                    //% "Name (Identity):"
-                    case "Identity": qsTrId("id-wifi-identity"); break;
-                    //% "Passphrase:"
-                    case "Passphrase": qsTrId("id-wifi-passphrase"); break;
-                    //% "WPS:"
-                    case "WPS": qsTrId("id-wifi-wps"); break;
-                    //% "Username:"
-                    case "Username": qsTrId("id-wifi-username"); break;
-                    //% "Password:"
-                    case "Password": qsTrId("id-wifi-password"); break;
-                }
-                font.pixelSize: Dims.l(6)
-            }
-            TextField {
-                id: fieldInput
-                text: modelData
-                width: parent.width
-            }
-        }
-    }
-
-    Component {
-        id: errorPopup
-        StatusPage {
-            icon: "ios-remove-circle"
-            anchors.fill: undefined
-            property NetworkService networkService
-            Component.onDestruction: networkService.requestConnect()
+            Item { height: Dims.h(15); width: parent.width }
         }
     }
 }

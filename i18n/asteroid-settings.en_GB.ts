@@ -252,7 +252,7 @@
     <message id="id-nightstand-rotate">
         <location filename="../src/qml/NightstandPage.qml" line="175"/>
         <source>Auto rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto rotate</translation>
     </message>
     <message id="id-nightstand-custom-watchface">
         <location filename="../src/qml/NightstandPage.qml" line="187"/>
